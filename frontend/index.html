@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>MedChain AI Platform</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --p: #2563eb;
+      --pl: #dbeafe;
+      --pd: #1d4ed8;
+      --g: #16a34a;
+      --gl: #dcfce7;
+      --w: #d97706;
+      --wl: #fef3c7;
+      --r: #dc2626;
+      --rl: #fee2e2;
+      --v: #7c3aed;
+      --vl: #ede9fe;
+      --g50: #f9fafb;
+      --g100: #f3f4f6;
+      --g200: #e5e7eb;
+      --g300: #d1d5db;
+      --g400: #9ca3af;
+      --g500: #6b7280;
+      --g600: #4b5563;
+      --g700: #374151;
+      --g800: #1f2937;
+      --sw: 240px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      background: var(--g50);
+      color: var(--g800)
+    }
+
+    /* LOGIN */
+    #lp {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4, #faf5ff)
+    }
+
+    .lc {
+      background: #fff;
+      border-radius: 16px;
+      padding: 48px 40px;
+      width: 440px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .09);
+      border: 1px solid var(--g100)
+    }
+
+    .ll {
+      text-align: center;
+      margin-bottom: 28px
+    }
+
+    .ll h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--p)
+    }
+
+    .ll p {
+      color: var(--g500);
+      font-size: 13px;
+      margin-top: 4px
+    }
+
+    .ll .li {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 6px
+    }
+
+    .ug {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0
+    }
+
+    .uc {
+      border: 2px solid var(--g200);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all .2s;
+      text-align: center;
+      background: var(--g50)
+    }
+
+    .uc:hover {
+      border-color: var(--p);
+      background: var(--pl)
+    }
+
+    .uc.sel {
+      border-color: var(--p);
+      background: var(--pl)
+    }
+
+    .uc .rb {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: inline-block
+    }
+
+    .uc .un {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--g700)
+    }
+
+    .uc .us {
+      font-size: 11px;
+      color: var(--g500)
+    }
+
+    .bl {
+      width: 100%;
+      padding: 14px;
+      background: var(--p);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background .2s
+    }
+
+    .bl:hover {
+      background: var(--pd)
+    }
+
+    .bl:disabled {
+      background: var(--g400);
+      cursor: default
+    }
+
+    /* SHELL */
+    #app {
+      display: none
+    }
+
+    .sb {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: var(--sw);
+      background: #fff;
+      border-right: 1px solid var(--g200);
+      display: flex;
+      flex-direction: column;
+      z-index: 100
+    }
+
+    .sl {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--g100);
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .sl .lt {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--p)
+    }
+
+    .sl .ls {
+      font-size: 10px;
+      color: var(--g400);
+      display: block
+    }
+
+    .su {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--g100);
+      background: var(--g50)
+    }
+
+    .su .sn {
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .su .sr {
+      font-size: 10px;
+      color: var(--g500);
+      margin-top: 2px
+    }
+
+    nav {
+      flex: 1;
+      padding: 10px 0;
+      overflow-y: auto
+    }
+
+    .ns {
+      padding: 6px 16px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--g400);
+      text-transform: uppercase;
+      letter-spacing: .8px
+    }
+
+    .ni {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      cursor: pointer;
+      color: var(--g600);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all .15s;
+      border-radius: 8px;
+      margin: 1px 8px
+    }
+
+    .ni:hover {
+      background: var(--g100);
+      color: var(--g900)
+    }
+
+    .ni.active {
+      background: var(--pl);
+      color: var(--p);
+      font-weight: 600
+    }
+
+    .ni .ic {
+      width: 18px;
+      text-align: center;
+      font-size: 15px
+    }
+
+    .nb {
+      margin-left: auto;
+      background: var(--r);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 20px
+    }
+
+    .sbot {
+      padding: 14px;
+      border-top: 1px solid var(--g100)
+    }
+
+    .blo {
+      width: 100%;
+      padding: 9px;
+      background: var(--g100);
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--g600);
+      cursor: pointer;
+      font-weight: 500
+    }
+
+    .blo:hover {
+      background: var(--g200)
+    }
+
+    /* MAIN */
+    .mc {
+      margin-left: var(--sw);
+      min-height: 100vh
+    }
+
+    .ph {
+      background: #fff;
+      border-bottom: 1px solid var(--g200);
+      padding: 12px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: 56px
+    }
+
+    .ph h2 {
+      font-size: 17px;
+      font-weight: 700
+    }
+
+    .pc {
+      padding: 22px 26px
+    }
+
+    /* CARDS */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--g200);
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .04)
+    }
+
+    .ch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px
+    }
+
+    .ct {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--g700)
+    }
+
+    .g2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .g3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px
+    }
+
+    .g4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px
+    }
+
+    .g5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px
+    }
+
+    /* KPI */
+    .kc {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--g200);
+      padding: 16px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .kc .kv {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--g900);
+      line-height: 1
+    }
+
+    .kc .kl {
+      font-size: 12px;
+      color: var(--g500);
+      margin-top: 6px
+    }
+
+    .kc .ki {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      font-size: 26px;
+      opacity: .15
+    }
+
+    .kd {
+      border-left: 4px solid var(--r);
+      background: linear-gradient(135deg, #fff, var(--rl))
+    }
+
+    .kw {
+      border-left: 4px solid var(--w);
+      background: linear-gradient(135deg, #fff, var(--wl))
+    }
+
+    .ks {
+      border-left: 4px solid var(--g);
+      background: linear-gradient(135deg, #fff, var(--gl))
+    }
+
+    .kp {
+      border-left: 4px solid var(--p);
+      background: linear-gradient(135deg, #fff, var(--pl))
+    }
+
+    /* BADGES */
+    .b {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600
+    }
+
+    .bc {
+      background: var(--vl);
+      color: var(--v)
+    }
+
+    .bd {
+      background: var(--rl);
+      color: var(--r)
+    }
+
+    .bw {
+      background: var(--wl);
+      color: var(--w)
+    }
+
+    .bs {
+      background: var(--gl);
+      color: var(--g)
+    }
+
+    .bp {
+      background: var(--pl);
+      color: var(--p)
+    }
+
+    .bg {
+      background: var(--g100);
+      color: var(--g600)
+    }
+
+    .bso {
+      background: #dbeafe;
+      color: #1d4ed8
+    }
+
+    .bpu {
+      background: #fee2e2;
+      color: #dc2626
+    }
+
+    /* TABLE */
+    .dt {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px
+    }
+
+    .dt th {
+      background: var(--g50);
+      padding: 9px 11px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 11px;
+      color: var(--g500);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      border-bottom: 1px solid var(--g200)
+    }
+
+    .dt td {
+      padding: 11px;
+      border-bottom: 1px solid var(--g100);
+      vertical-align: middle
+    }
+
+    .dt tr:hover td {
+      background: var(--g50)
+    }
+
+    .tw {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--g200)
+    }
+
+    /* BUTTONS */
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all .15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .btp {
+      background: var(--p);
+      color: #fff
+    }
+
+    .btp:hover {
+      background: var(--pd)
+    }
+
+    .btg {
+      background: var(--g);
+      color: #fff
+    }
+
+    .btr {
+      background: var(--r);
+      color: #fff
+    }
+
+    .btw {
+      background: var(--w);
+      color: #fff
+    }
+
+    .bto {
+      background: #fff;
+      color: var(--g700);
+      border: 1px solid var(--g300)
+    }
+
+    .bto:hover {
+      background: var(--g50)
+    }
+
+    .sm {
+      padding: 5px 10px;
+      font-size: 12px
+    }
+
+    /* ALERTS */
+    .ai {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 9px;
+      border-left: 4px solid
+    }
+
+    .ai.critical {
+      background: var(--vl);
+      border-color: var(--v)
+    }
+
+    .ai.high {
+      background: var(--rl);
+      border-color: var(--r)
+    }
+
+    .ai.medium {
+      background: var(--wl);
+      border-color: var(--w)
+    }
+
+    .ai.low {
+      background: var(--pl);
+      border-color: var(--p)
+    }
+
+    .at {
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .ad {
+      font-size: 12px;
+      color: var(--g600);
+      margin-top: 3px
+    }
+
+    .am {
+      font-size: 11px;
+      color: var(--g400);
+      margin-top: 3px
+    }
+
+    /* TRACE */
+    .tf {
+      display: flex;
+      flex-direction: column
+    }
+
+    .ts {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--g100)
+    }
+
+    .ts:last-child {
+      border-bottom: none
+    }
+
+    .tsi {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      border: 2px solid
+    }
+
+    .tsi.orc {
+      background: #f0f9ff;
+      border-color: #0ea5e9
+    }
+
+    .tsi.pln {
+      background: #fdf4ff;
+      border-color: #a855f7
+    }
+
+    .tsi.mcp {
+      background: #f0fdf4;
+      border-color: #22c55e
+    }
+
+    .tsi.crt {
+      background: #fff7ed;
+      border-color: #f97316
+    }
+
+    .tsi.som {
+      background: var(--pl);
+      border-color: var(--p)
+    }
+
+    .tsi.pls {
+      background: var(--rl);
+      border-color: var(--r)
+    }
+
+    .tsi.gate {
+      background: #fefce8;
+      border-color: #eab308
+    }
+
+    .tsi.exe {
+      background: var(--gl);
+      border-color: var(--g)
+    }
+
+    .tsb {
+      flex: 1
+    }
+
+    .tst {
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .tsd {
+      font-size: 12px;
+      color: var(--g600);
+      margin-top: 3px;
+      max-height: 90px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word
+    }
+
+    .tsm {
+      font-size: 11px;
+      color: var(--g400);
+      margin-top: 3px
+    }
+
+    /* TEMP */
+    .tv {
+      font-size: 40px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1
+    }
+
+    .tv.ok {
+      color: var(--g)
+    }
+
+    .tv.warn {
+      color: var(--w)
+    }
+
+    .tv.br {
+      color: var(--r)
+    }
+
+    /* CHAT */
+    .cc {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 200px);
+      min-height: 400px
+    }
+
+    .cm {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .msg {
+      max-width: 78%
+    }
+
+    .msg.u {
+      align-self: flex-end
+    }
+
+    .msg.a {
+      align-self: flex-start
+    }
+
+    .bub {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.55
+    }
+
+    .msg.u .bub {
+      background: var(--p);
+      color: #fff;
+      border-bottom-right-radius: 4px
+    }
+
+    .msg.a .bub {
+      background: #fff;
+      border: 1px solid var(--g200);
+      border-bottom-left-radius: 4px
+    }
+
+    .mmeta {
+      font-size: 11px;
+      color: var(--g400);
+      margin-top: 3px;
+      padding: 0 4px
+    }
+
+    .cia {
+      padding: 14px;
+      border-top: 1px solid var(--g200);
+      background: #fff;
+      display: flex;
+      gap: 9px;
+      align-items: flex-end
+    }
+
+    .ci {
+      flex: 1;
+      border: 1px solid var(--g300);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      resize: none;
+      outline: none;
+      font-family: inherit
+    }
+
+    .ci:focus {
+      border-color: var(--p)
+    }
+
+    .ctb {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 8px
+    }
+
+    .ct2 {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--g300);
+      background: #fff;
+      color: var(--g600)
+    }
+
+    .ct2.active {
+      background: var(--p);
+      color: #fff;
+      border-color: var(--p)
+    }
+
+    /* PROMPT */
+    .pe {
+      width: 100%;
+      min-height: 180px;
+      padding: 11px;
+      border: 1px solid var(--g300);
+      border-radius: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      resize: vertical;
+      outline: none;
+      line-height: 1.6
+    }
+
+    .pe:focus {
+      border-color: var(--p)
+    }
+
+    /* MISC */
+    .puls {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+      animation: pulsate 1.8s infinite
+    }
+
+    @keyframes pulsate {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .25
+      }
+    }
+
+    .puls.green {
+      background: var(--g)
+    }
+
+    .puls.red {
+      background: var(--r)
+    }
+
+    .puls.orange {
+      background: var(--w)
+    }
+
+    .ld {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--g400);
+      font-size: 13px;
+      padding: 24px;
+      justify-content: center
+    }
+
+    .sp {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--g200);
+      border-top-color: var(--p);
+      border-radius: 50%;
+      animation: spin .8s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .mo {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .42);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px
+    }
+
+    .mb {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, .15)
+    }
+
+    .mt2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 18px
+    }
+
+    .mc2 {
+      float: right;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--g400)
+    }
+
+    .ps {
+      display: none
+    }
+
+    .ps.active {
+      display: block
+    }
+
+    .fg {
+      margin-bottom: 14px
+    }
+
+    .fl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--g700);
+      margin-bottom: 5px;
+      display: block
+    }
+
+    .fi {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--g300);
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none
+    }
+
+    .fi:focus {
+      border-color: var(--p)
+    }
+
+    .fse {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--g300);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      outline: none
+    }
+
+    .shc {
+      border: 2px solid var(--g200);
+      border-radius: 12px;
+      padding: 13px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .shc:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .1)
+    }
+
+    .shc.healthy {
+      border-color: var(--g);
+      background: var(--gl)
+    }
+
+    .shc.warning {
+      border-color: var(--w);
+      background: var(--wl)
+    }
+
+    .shc.critical {
+      border-color: var(--r);
+      background: var(--rl)
+    }
+
+    .cw {
+      position: relative;
+      height: 220px
+    }
+
+    .cwl {
+      position: relative;
+      height: 290px
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--g300);
+      border-radius: 3px
+    }
+
+    .mt {
+      margin-top: 14px
+    }
+
+    .mb2 {
+      margin-bottom: 14px
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .tg {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--g200);
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .tg button {
+      flex: 1;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      background: var(--g50);
+      color: var(--g600);
+      transition: all .15s
+    }
+
+    .tg button.active {
+      background: var(--p);
+      color: #fff
+    }
+
+    /* CHAT FLOW ANIMATION */
+    .chat-flow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      background: var(--g50);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: var(--g500);
+      border-left: 3px solid var(--p);
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.3;
+      transition: opacity 0.3s;
+    }
+
+    .flow-step.active {
+      opacity: 1;
+      color: var(--p);
+      font-weight: 700;
+    }
+
+    .flow-arrow {
+      font-size: 14px;
+      color: var(--g300);
+    }
+
+    .suggested-queries {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sq-btn {
+      padding: 5px 12px;
+      background: var(--p100);
+      color: var(--p);
+      border: 1px solid var(--p200);
+      border-radius: 15px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sq-btn:hover {
+      background: var(--p);
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div id="lp">
+    <div class="lc">
+      <div class="ll">
+        <span class="li">💊</span>
+        <h1>MedChain AI</h1>
+        <p>Intelligent Pharmacy Operations Platform · 10 Stores</p>
+      </div>
+      <p style="font-size:12px;color:var(--g500);margin-bottom:10px;text-align:center">Select your account (no password
+        required)</p>
+      <div class="ug" id="ug">
+        <div class="ld">
+          <div class="sp"></div> Loading users...
+        </div>
+      </div>
+      <button class="bl" id="bln" disabled onclick="doLogin()">Sign In →</button>
+      <p id="lerr" style="color:var(--r);font-size:12px;text-align:center;margin-top:8px"></p>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app">
+    <aside class="sb">
+      <div class="sl">
+        <span style="font-size:24px">💊</span>
+        <div>
+          <div class="lt">MedChain</div><span class="ls">AI Operations Platform</span>
+        </div>
+      </div>
+      <div class="su">
+        <div class="sn" id="sbn">—</div>
+        <div class="sr" id="sbr">—</div>
+      </div>
+      <nav>
+        <div class="ns">Overview</div>
+        <div class="ni active" onclick="go('overview')"><span class="ic">🏠</span> System Overview</div>
+        <div class="ni" onclick="go('stores')"><span class="ic">🏪</span> Store Network</div>
+        <div class="ni" onclick="go('alerts')"><span class="ic">🔔</span> Alerts <span class="nb" id="ab">—</span></div>
+        <div class="ns">Operations</div>
+        <div class="ni" onclick="go('coldchain')"><span class="ic">🌡️</span> Cold Chain Monitor</div>
+        <div class="ni" onclick="go('inventory')"><span class="ic">📦</span> Inventory</div>
+        <div class="ni" onclick="go('supply')"><span class="ic">🚚</span> Supply Chain</div>
+        <div class="ni" onclick="go('interstore')"><span class="ic">🔄</span> Inter-Store Intelligence</div>
+        <div class="ns">AI System</div>
+        <div class="ni" onclick="go('agentflow')"><span class="ic">🤖</span> Agent Traces</div>
+        <div class="ni" onclick="go('scenarios')"><span class="ic">⚡</span> Run Scenarios</div>
+        <div class="ni" onclick="go('approvals')"><span class="ic">✅</span> Approvals <span class="nb"
+            style="background:var(--w)" id="apb">—</span></div>
+        <div class="ns">Intelligence</div>
+        <div class="ni" onclick="go('compliance')"><span class="ic">🛡️</span> Compliance</div>
+        <div class="ni" onclick="go('disease')"><span class="ic">🦠</span> Disease Surveillance</div>
+        <div class="ni" onclick="go('kpis')"><span class="ic">📊</span> KPI Dashboard</div>
+        <div class="ns">Platform</div>
+        <div class="ni" onclick="go('chat')"><span class="ic">💬</span> Chat Interface</div>
+        <div class="ni" id="pl-nav" onclick="go('promptlab')"><span class="ic">🧪</span> Prompt Lab</div>
+      </nav>
+      <div class="sbot"><button class="blo" onclick="logout()">Sign Out</button></div>
+    </aside>
+
+    <div class="mc">
+
+      <!-- OVERVIEW -->
+      <div class="ps active" id="p-overview">
+        <div class="ph">
+          <h2>System Overview</h2>
+          <div style="display:flex;gap:8px"><span id="ovt" style="font-size:12px;color:var(--g400)"></span><button
+              class="btn bto sm" onclick="loadOverview()">↻</button></div>
+        </div>
+        <div class="pc">
+          <div class="g4 mb2" id="ov-kpis">
+            <div class="ld">
+              <div class="sp"></div>
+            </div>
+          </div>
+          <div class="g2">
+            <div class="card">
+              <div class="ch"><span class="ct">🔔 Open Alerts</span><button class="btn bto sm"
+                  onclick="go('alerts')">View all</button></div>
+              <div id="ov-alerts">
+                <div class="ld">
+                  <div class="sp"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><span class="ct">🤖 Recent Agent Traces</span><button class="btn bto sm"
+                  onclick="go('agentflow')">View all</button></div>
+              <div id="ov-traces">
+                <div class="ld">
+                  <div class="sp"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card mt">
+            <div class="ch"><span class="ct">🏪 Store Network Health</span></div>
+            <div class="g5 mt" id="ov-stores"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORES -->
+      <div class="ps" id="p-stores">
+        <div class="ph">
+          <h2>Store Detail</h2>
+          <select class="fse" style="width:220px" id="st-sel" onchange="loadStoreDetail()">
+            <option value="">Select store...</option>
+          </select>
+        </div>
+        <div class="pc" id="st-content">
+          <div style="text-align:center;padding:60px;color:var(--g400)">
+            <div style="font-size:48px;margin-bottom:12px">🏪</div>
+            <p>Select a store above</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTS -->
+      <div class="ps" id="p-alerts">
+        <div class="ph">
+          <h2>Alert Center</h2>
+          <div style="display:flex;gap:8px">
+            <select class="fse" style="width:130px" id="al-sev" onchange="loadAlerts()">
+              <option value="">All Severity</option>
+              <option>Critical</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+            <button class="btn bto sm" onclick="loadAlerts()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="pc" id="al-content">
+          <div class="ld">
+            <div class="sp"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLD CHAIN -->
+      <div class="ps" id="p-coldchain">
+        <div class="ph">
+          <h2>Cold Chain Monitoring</h2><span><span class="puls red"></span>Live</span>
+        </div>
+        <div class="pc">
+          <div class="g3 mb2" id="cc-gauges">
+            <div class="ld">
+              <div class="sp"></div>
+            </div>
+          </div>
+          <div class="g2">
+            <div class="card">
+              <div class="ch"><span class="ct">📈 Temperature History — S101 (24h)</span></div>
+              <div class="cw"><canvas id="tchrt"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="ch"><span class="ct">⚠️ Safety Incidents</span></div>
+              <div id="cc-safety"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div class="ps" id="p-inventory">
+        <div class="ph">
+          <h2>Inventory</h2>
+          <select class="fse" style="width:200px" id="inv-sel" onchange="loadInventory()">
+            <option value="S101">S101 – Andheri</option>
+            <option value="S102">S102 – Pune</option>
+            <option value="S103">S103 – Jaipur</option>
+            <option value="S104">S104 – Delhi</option>
+            <option value="S105">S105 – Bangalore</option>
+            <option value="S106">S106 – Chennai</option>
+            <option value="S107">S107 – Hyderabad</option>
+            <option value="S108">S108 – Kolkata</option>
+          </select>
+        </div>
+        <div class="pc" id="inv-content">
+          <div class="ld">
+            <div class="sp"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPPLY CHAIN -->
+      <div class="ps" id="p-supply">
+        <div class="ph">
+          <h2>Supply Chain Dashboard</h2><button class="btn bto sm" onclick="loadSupply()">↻</button>
+        </div>
+        <div class="pc" id="sup-content">
+          <div class="ld">
+            <div class="sp"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTER-STORE -->
+      <div class="ps" id="p-interstore">
+        <div class="ph">
+          <h2>Inter-Store Intelligence</h2>
+        </div>
+        <div class="pc" id="is-content">
+          <div class="ld">
+            <div class="sp"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AGENT FLOW -->
+      <div class="ps" id="p-agentflow">
+        <div class="ph">
+          <h2>Agent Decision Traces</h2><button class="btn bto sm" onclick="loadTraces()">↻</button>
+        </div>
+        <div class="pc">
+          <div class="g2">
+            <div class="card" style="max-height:620px;overflow-y:auto">
+              <div class="ch"><span class="ct">📋 Traces</span></div>
+              <div id="tr-list">
+                <div class="ld">
+                  <div class="sp"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card" id="tr-detail-card">
+              <div class="ch"><span class="ct">🔍 Trace Detail</span><span id="tr-meta"></span></div>
+              <div id="tr-detail" style="color:var(--g400);text-align:center;padding:40px">Click a trace to view the
+                full agent flow</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENARIOS -->
+      <div class="ps" id="p-scenarios">
+        <div class="ph">
+          <h2>Demo Scenarios</h2><button class="btn btp sm" id="btn-new-sc" onclick="openNewScenarioModal()">+ New
+            Scenario</button>
+        </div>
+        <div class="pc">
+          <div
+            style="background:var(--pl);border:1px solid var(--p);border-radius:10px;padding:14px;margin-bottom:18px;font-size:13px;color:var(--pd)">
+            ⚡ Run predefined events through the full pipeline: <strong>Orchestrator → Planner → 5 MCP Tools → Critic →
+              SOMA/PULSE → Authority Gate → Action Executor</strong>. Evidence and agent reasoning are shown live.
+          </div>
+          <div class="g2" id="sc-grid">
+            <div class="ld">
+              <div class="sp"></div>
+            </div>
+          </div>
+          <div class="card mt hidden" id="sc-result">
+            <div class="ch"><span class="ct">🤖 Workflow Result</span><span id="sc-badge"></span></div>
+            <div id="sc-body"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- APPROVALS -->
+      <div class="ps" id="p-approvals">
+        <div class="ph">
+          <h2>Human Approval Queue</h2>
+          <div class="tg">
+            <button class="active" onclick="loadApprovals('pending',this)">Pending</button>
+            <button onclick="loadApprovals('approved',this)">Approved</button>
+            <button onclick="loadApprovals('rejected',this)">Rejected</button>
+          </div>
+        </div>
+        <div class="pc" id="ap-content">
+          <div class="ld">
+            <div class="sp"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPLIANCE -->
+      <div class="ps" id="p-compliance">
+        <div class="ph">
+          <h2>Compliance &amp; Regulatory Intelligence</h2>
+        </div>
+        <div class="pc" id="co-content">
+          <div class="ld">
+            <div class="sp"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISEASE -->
+      <div class="ps" id="p-disease">
+        <div class="ph">
+          <h2>Disease Surveillance &amp; Market Signals</h2>
+        </div>
+        <div class="pc" id="di-content">
+          <div class="ld">
+            <div class="sp"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="ps" id="p-kpis">
+        <div class="ph">
+          <h2>Operational Performance KPIs</h2><button class="btn bto sm" onclick="loadKPIs()">↻</button>
+        </div>
+        <div class="pc" id="kp-content">
+          <div class="ld">
+            <div class="sp"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAT -->
+      <div class="ps" id="p-chat">
+        <div class="ph">
+          <h2>Chat Interface</h2><span style="font-size:12px;color:var(--g400)">AI · Store-to-Store · HQ</span>
+        </div>
+        <div class="pc" style="padding-bottom:0">
+          <div class="ctb" id="ctb">
+            <button class="ct2 active" onclick="setCT('store_to_ai',this)">🤖 AI Assistant</button>
+            <button class="ct2" onclick="setCT('store_to_store',this)">🔄 Store-to-Store</button>
+            <button class="ct2" onclick="setCT('store_to_hq',this)">🏢 HQ</button>
+          </div>
+          <div id="store-row" style="display:none;margin-bottom:8px">
+            <select class="fse" style="width:240px" id="chat-tgt">
+              <option value="">Select target store...</option>
+            </select>
+          </div>
+          <div class="cc card" style="padding:0">
+            <div id="sq-container" class="suggested-queries" style="padding:10px 14px 0 14px"></div>
+            <div class="cm" id="chat-msgs">
+              <div class="msg a">
+                <div class="bub">👋 Hi! I'm MedChain AI. Ask me about inventory, cold chain, demand forecasts,
+                  regulatory compliance, or cross-store operations. I have real-time access to all 10 store data feeds.
+                </div>
+                <div class="mmeta">MedChain AI · Just now</div>
+              </div>
+            </div>
+            <div class="cia">
+              <textarea class="ci" id="ci" rows="1"
+                placeholder="Ask about stock levels, alerts, forecasts, compliance..."
+                onkeydown="ckd(event)"></textarea>
+              <button class="btn btp" onclick="sendChat()" id="send-btn">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT LAB -->
+      <div class="ps" id="p-promptlab">
+        <div class="ph">
+          <h2>Prompt Lab</h2><button class="btn btp sm" onclick="openNewPrompt()">+ New Prompt</button>
+        </div>
+        <div class="pc">
+          <div class="g2">
+            <div class="card" style="max-height:700px;overflow-y:auto">
+              <div class="ch">
+                <span class="ct">📝 Versions</span>
+                <select class="fse" style="width:140px" id="pr-cat" onchange="loadPrompts()">
+                  <option value="">All</option>
+                  <option value="orchestrator">Orchestrator</option>
+                  <option value="planner">Planner</option>
+                  <option value="critic">Critic</option>
+                  <option value="soma">SOMA</option>
+                  <option value="pulse">PULSE</option>
+                </select>
+              </div>
+              <div id="pr-list">
+                <div class="ld">
+                  <div class="sp"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><span class="ct" id="pr-edit-title">✏️ Editor</span></div>
+              <div id="pr-editor">
+                <p style="color:var(--g400);font-size:13px;padding:20px;text-align:center">Select a prompt to edit</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+  </div><!-- /app -->
+
+  <!-- MODAL -->
+  <div class="mo hidden" id="modal">
+    <div class="mb">
+      <button class="mc2" onclick="closeModal()">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // ═══════════════════════════════════════════════
+    // CONFIG & STATE
+    // ═══════════════════════════════════════════════
+    const API = 'http://localhost:9080';
+    let TOKEN = localStorage.getItem('mc_tok');
+    let ME = JSON.parse(localStorage.getItem('mc_me') || 'null');
+    let CT = 'store_to_ai';
+    let SID = 'sess_' + Math.random().toString(36).slice(2, 10);
+    let tChrt = null, salesChrt = null;
+    let selectedEmail = null;
+
+    // ═══════════════════════════════════════════════
+    // API
+    // ═══════════════════════════════════════════════
+    async function req(path, opts = {}) {
+      const hdrs = { 'Content-Type': 'application/json' };
+      if (TOKEN) hdrs['Authorization'] = 'Bearer ' + TOKEN;
+      const r = await fetch(API + path, { headers: hdrs, ...opts });
+      if (r.status === 401) { logout(); throw new Error('Session expired'); }
+      if (!r.ok) { const e = await r.json().catch(() => { }); throw new Error(e?.detail || 'HTTP ' + r.status); }
+      return r.json();
+    }
+
+    // ═══════════════════════════════════════════════
+    // LOGIN
+    // ═══════════════════════════════════════════════
+    const RC = { system_admin: '#7c3aed', ops_manager: '#2563eb', compliance_lead: '#059669', store_manager: '#d97706', pharmacist: '#dc2626' };
+    const RE = { system_admin: '⚙️', ops_manager: '🏢', compliance_lead: '🛡️', store_manager: '🏪', pharmacist: '💊' };
+
+    async function loadUsers() {
+      try {
+        const users = await req('/auth/users');
+        document.getElementById('ug').innerHTML = users.map(u => `
+      <div class="uc" onclick="selUser(this,'${u.email}','${u.name}','${u.role}')">
+        <span class="rb" style="background:${RC[u.role]}22;color:${RC[u.role]}">${u.role.replace(/_/g, ' ')}</span>
+        <div style="font-size:20px;margin:3px 0">${RE[u.role]}</div>
+        <div class="un">${u.name}</div>
+        <div class="us">${u.store_id || 'HQ'}</div>
+      </div>`).join('');
+      } catch (e) {
+        document.getElementById('ug').innerHTML = `<p style="color:var(--r);grid-column:span 2;font-size:12px;padding:10px">⚠️ Cannot reach server at ${API}. Start the backend first.</p>`;
+      }
+    }
+
+    function selUser(el, email, name, role) {
+      document.querySelectorAll('.uc').forEach(c => c.classList.remove('sel'));
+      el.classList.add('sel');
+      selectedEmail = email;
+      document.getElementById('bln').disabled = false;
+    }
+
+    async function doLogin() {
+      if (!selectedEmail) return;
+      try {
+        const d = await req('/auth/login', { method: 'POST', body: JSON.stringify({ email: selectedEmail }) });
+        TOKEN = d.access_token; ME = d;
+        localStorage.setItem('mc_tok', TOKEN);
+        localStorage.setItem('mc_me', JSON.stringify(ME));
+        initApp();
+      } catch (e) { document.getElementById('lerr').textContent = e.message; }
+    }
+
+    function logout() {
+      TOKEN = null; ME = null;
+      localStorage.removeItem('mc_tok'); localStorage.removeItem('mc_me');
+      document.getElementById('app').style.display = 'none';
+      document.getElementById('lp').style.display = 'flex';
+      selectedEmail = null;
+      document.getElementById('bln').disabled = true;
+      document.querySelectorAll('.uc').forEach(c => c.classList.remove('sel'));
+      // Clear chat history on logout
+      const msgs = document.getElementById('chat-msgs');
+      if (msgs) msgs.innerHTML = `<div class="msg a"><div class="bub">👋 Hi! I'm MedChain AI. Ask me about inventory, cold chain, demand forecasts, regulatory compliance, or cross-store operations.</div><div class="mmeta">MedChain AI · Just now</div></div>`;
+    }
+
+    // ═══════════════════════════════════════════════
+    // INIT APP
+    // ═══════════════════════════════════════════════
+    function initApp() {
+      document.getElementById('lp').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      document.getElementById('sbn').textContent = ME.name;
+      document.getElementById('sbr').textContent = ME.role.replace(/_/g, ' ').toUpperCase() + (ME.store_id ? ' · ' + ME.store_id : '');
+      if (!['system_admin', 'ops_manager'].includes(ME.role)) document.getElementById('pl-nav').classList.add('hidden');
+      // Fresh session ID per login so history doesn't bleed across users
+      SID = 'sess_' + ME.role + '_' + Math.random().toString(36).slice(2, 8);
+      // Clear previous chat
+      const msgs = document.getElementById('chat-msgs');
+      if (msgs) msgs.innerHTML = `<div class="msg a"><div class="bub">👋 Hi ${ME.name}! I'm MedChain AI. How can I help?</div><div class="mmeta">MedChain AI · Just now</div></div>`;
+      loadOverview();
+      populateStoreSelectors();
+      loadChatStores();
+      if (!['system_admin', 'ops_manager'].includes(ME.role)) {
+        document.getElementById('btn-new-sc')?.classList.add('hidden');
+      }
+      loadSuggestedQueries();
+    }
+
+    // ═══════════════════════════════════════════════
+    // NAVIGATION
+    // ═══════════════════════════════════════════════
+    const PAGE_LOADERS = {
+      alerts: loadAlerts, coldchain: loadColdChain, inventory: loadInventory,
+      supply: loadSupply, interstore: loadInterStore, agentflow: loadTraces,
+      scenarios: loadScenarios, approvals: () => loadApprovals('pending'),
+      compliance: loadCompliance, disease: loadDisease, kpis: loadKPIs,
+      promptlab: loadPrompts, stores: loadStoreSelector,
+    };
+
+    function go(page) {
+      document.querySelectorAll('.ps').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
+      const el = document.getElementById('p-' + page);
+      if (el) el.classList.add('active');
+      document.querySelectorAll('.ni').forEach(n => {
+        if (n.getAttribute('onclick')?.includes("'" + page + "'")) n.classList.add('active');
+      });
+      if (PAGE_LOADERS[page]) PAGE_LOADERS[page]();
+    }
+
+    // ═══════════════════════════════════════════════
+    // UTILITIES
+    // ═══════════════════════════════════════════════
+    function loading(id) { document.getElementById(id).innerHTML = '<div class="ld"><div class="sp"></div> Loading...</div>'; }
+    function err(id, msg) { document.getElementById(id).innerHTML = `<p style="color:var(--r);padding:14px;font-size:13px">⚠️ ${msg}</p>`; }
+    function ft(ts) { if (!ts) return '—'; const d = new Date(ts); return d.toLocaleString('en-IN', { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+    function sev(s) { const m = { Critical: '🔴', High: '🟠', Medium: '🟡', Low: '🔵' }; return m[s] || '⚪'; }
+    function sevCls(s) { const m = { Critical: 'bc', High: 'bd', Medium: 'bw', Low: 'bp' }; return m[s] || 'bg'; }
+    function alertCard(a) {
+      const cls = { Critical: 'critical', High: 'high', Medium: 'medium', Low: 'low' }[a.severity] || 'low';
+      return `<div class="ai ${cls}">
+    <span style="font-size:18px">${sev(a.severity)}</span>
+    <div style="flex:1">
+      <div class="at">${a.alert_type} — <span style="font-weight:500">${a.store_id}</span></div>
+      <div class="ad">${a.description}</div>
+      <div class="am">${a.assigned_to_role || ''} · ${ft(a.created_at)}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <button class="btn bto sm" onclick="ackAlert('${a.alert_id}')">Ack</button>
+      <button class="btn btg sm" onclick="resAlert('${a.alert_id}')">Resolve</button>
+    </div>
+  </div>`;
+    }
+
+    // ═══════════════════════════════════════════════
+    // OVERVIEW
+    // ═══════════════════════════════════════════════
+    async function loadOverview() {
+      document.getElementById('ovt').textContent = new Date().toLocaleString();
+      try {
+        const d = await req('/dashboard/overview');
+        document.getElementById('ab').textContent = d.open_alerts;
+        document.getElementById('apb').textContent = d.pending_approvals;
+        document.getElementById('ov-kpis').innerHTML = [
+          { v: d.open_alerts, l: 'Open Alerts', i: '🔔', cls: d.open_alerts > 3 ? 'kd' : 'kw' },
+          { v: d.critical_alerts, l: 'Critical Alerts', i: '🚨', cls: 'kd' },
+          { v: d.active_disease_bulletins, l: 'Disease Bulletins', i: '🦠', cls: 'kw' },
+          { v: d.pending_approvals, l: 'Pending Approvals', i: '✅', cls: 'kp' },
+        ].map(k => `<div class="kc ${k.cls}"><div class="kv">${k.v}</div><div class="kl">${k.l}</div><div class="ki">${k.i}</div></div>`).join('');
+
+        const alerts = await req('/dashboard/alerts?status=open');
+        document.getElementById('ov-alerts').innerHTML = alerts.alerts.slice(0, 4).map(alertCard).join('') || noData('No open alerts ✅');
+
+        document.getElementById('ov-traces').innerHTML = d.recent_traces.length
+          ? d.recent_traces.map(t => `
+          <div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--g100);cursor:pointer" onclick="go('agentflow');setTimeout(()=>showTrace('${t.trace_id}'),600)">
+            <span class="b ${t.final_decision === 'SOMA' ? 'bso' : 'bpu'}">${t.final_decision || '?'}</span>
+            <div style="flex:1"><div style="font-size:12px;font-weight:600">${t.trigger_type}</div><div style="font-size:11px;color:var(--g400)">${ft(t.created_at)}</div></div>
+            <div style="font-size:12px;color:var(--g500)">${t.confidence_score ? (t.confidence_score * 100).toFixed(0) + '%' : ''}</div>
+          </div>`).join('')
+          : noData('No agent traces yet');
+
+        const stores = await req('/dashboard/stores');
+        document.getElementById('ov-stores').innerHTML = stores.stores.map(s => `
+      <div class="shc ${s.health_status}" onclick="go('stores');document.getElementById('st-sel').value='${s.store_id}';loadStoreDetail()">
+        <div style="font-size:22px">${s.health_status === 'healthy' ? '✅' : s.health_status === 'warning' ? '⚠️' : '🚨'}</div>
+        <div style="font-size:11px;font-weight:700;color:var(--g700)">${s.store_id}</div>
+        <div style="font-size:10px;color:var(--g500)">${s.city}</div>
+        <div style="font-size:10px;font-weight:600;color:${s.health_status === 'critical' ? 'var(--r)' : s.health_status === 'warning' ? 'var(--w)' : 'var(--g)'};margin-top:3px">${s.open_alerts} alert${s.open_alerts !== 1 ? 's' : ''}</div>
+      </div>`).join('');
+      } catch (e) { err('ov-kpis', e.message); }
+    }
+
+    // ═══════════════════════════════════════════════
+    // STORES
+    // ═══════════════════════════════════════════════
+    async function populateStoreSelectors() {
+      try {
+        const d = await req('/dashboard/stores');
+        ['st-sel'].forEach(id => {
+          const s = document.getElementById(id);
+          if (!s) return;
+          s.innerHTML = '<option value="">Select store...</option>';
+          d.stores.forEach(st => { const o = document.createElement('option'); o.value = st.store_id; o.textContent = `${st.store_id} – ${st.store_name} (${st.city})`; s.appendChild(o); });
+        });
+        if (ME.store_id) {
+          const s = document.getElementById('st-sel');
+          if (s) s.value = ME.store_id;
+        } else {
+          // Default to S101 for admins
+          const s = document.getElementById('st-sel');
+          if (s && !s.value) s.value = 'S101';
+        }
+      } catch (e) { }
+    }
+
+    function loadStoreSelector() {
+      const s = document.getElementById('st-sel');
+      if (ME.store_id) { s.value = ME.store_id; }
+      else if (!s.value) { s.value = 'S101'; } // Default for HQ
+      loadStoreDetail();
+    }
+
+    async function loadStoreDetail() {
+      const sid = document.getElementById('st-sel').value;
+      if (!sid) return;
+      loading('st-content');
+      try {
+        const d = await req('/dashboard/store/' + sid);
+        document.getElementById('st-content').innerHTML = `
+      <div class="g4 mb2">
+        <div class="kc kp"><div class="kv">${d.inventory.total_skus || 0}</div><div class="kl">Total SKUs</div><div class="ki">📦</div></div>
+        <div class="kc ${d.stockout_risk?.critical_count > 0 ? 'kd' : 'ks'}"><div class="kv">${d.stockout_risk?.critical_count || 0}</div><div class="kl">Stockout Risk</div><div class="ki">⚠️</div></div>
+        <div class="kc ${d.cold_chain?.status !== 'normal' ? 'kd' : 'ks'}"><div class="kv">${d.cold_chain?.current_temp || '–'}°C</div><div class="kl">Cold Chain</div><div class="ki">🌡️</div></div>
+        <div class="kc kp"><div class="kv">${d.workforce?.on_duty || 0}/${d.workforce?.total_staff || 0}</div><div class="kl">Staff On Duty</div><div class="ki">👨‍⚕️</div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="ch"><span class="ct">📊 Sales (7 days)</span></div><div class="cw"><canvas id="s-chrt-${sid}"></canvas></div></div>
+        <div class="card"><div class="ch"><span class="ct">📦 Inventory Alerts</span></div>${invAlerts(d.inventory?.alerts)}</div>
+      </div>
+      <div class="g2 mt">
+        <div class="card"><div class="ch"><span class="ct">👨‍⚕️ Workforce & Shifts</span></div>${staffDetails(d.workforce?.staff)}</div>
+        <div class="card"><div class="ch"><span class="ct">🔔 Store Alerts</span></div>
+          ${d.alerts?.length ? d.alerts.map(alertCard).join('') : noData('No alerts ✅')}
+        </div>
+      </div>`;
+        renderSalesChart('s-chrt-' + sid, d.sales_trend || []);
+      } catch (e) { err('st-content', e.message); }
+    }
+
+    function invAlerts(a) {
+      if (!a) return noData('No alerts');
+      const items = [];
+      (a.critical_low || []).forEach(i => items.push(`<div class="ai high" style="padding:8px">🔴 <div><div class="at">${i.medicine_name || i.medicine_id}</div><div class="ad">Qty: ${i.quantity} / Threshold: ${i.threshold}</div></div></div>`));
+      (a.expiry_warning || []).forEach(i => items.push(`<div class="ai medium" style="padding:8px">🟡 <div><div class="at">${i.medicine_name || i.medicine_id}</div><div class="ad">Expires: ${i.expiry}</div></div></div>`));
+      (a.overstock || []).forEach(i => items.push(`<div class="ai low" style="padding:8px">🔵 <div><div class="at">${i.medicine_name || i.medicine_id}</div><div class="ad">Overstock: ${i.quantity} units</div></div></div>`));
+      return items.length ? items.join('') : noData('No alerts ✅');
+    }
+
+    function staffDetails(s) {
+      if (!s || !s.length) return noData('No staff data');
+      return `<div class="tw"><table class="dt">
+        <thead><tr><th>Staff</th><th>Role</th><th>Shift</th><th>Status</th></tr></thead>
+        <tbody>${s.map(i => `<tr>
+          <td style="font-weight:600">${i.name}</td>
+          <td>${i.role}</td>
+          <td>${i.shift || '–'}</td>
+          <td><span class="b ${i.on_duty ? 'bs' : 'bd'}">${i.on_duty ? 'On Duty' : i.reason || 'Off'}</span></td>
+        </tr>`).join('')}</tbody>
+      </table></div>`;
+    }
+
+    // ═══════════════════════════════════════════════
+    // ALERTS
+    // ═══════════════════════════════════════════════
+    async function loadAlerts(status = 'open') {
+      const sev = document.getElementById('al-sev')?.value || '';
+      loading('al-content');
+      try {
+        const d = await req('/dashboard/alerts?status=open' + (sev ? '&severity=' + sev : ''));
+        document.getElementById('al-content').innerHTML = `
+      <p style="font-size:13px;color:var(--g500);margin-bottom:14px">${d.total} alert(s) found</p>
+      ${d.alerts.map(alertCard).join('') || noData('No alerts matching filter')}`;
+      } catch (e) { err('al-content', e.message); }
+    }
+
+    async function ackAlert(id) {
+      try { await req(`/dashboard/alerts/${id}/acknowledge`, { method: 'PUT' }); loadAlerts(); loadOverview(); } catch (e) { alert(e.message); }
+    }
+    async function resAlert(id) {
+      try { await req(`/dashboard/alerts/${id}/resolve`, { method: 'PUT' }); loadAlerts(); loadOverview(); } catch (e) { alert(e.message); }
+    }
+
+    // ═══════════════════════════════════════════════
+    // COLD CHAIN
+    // ═══════════════════════════════════════════════
+    async function loadColdChain() {
+      try {
+        const d = await req('/dashboard/temperature');
+        // Gauges
+        const stores = [
+          { id: 'S101', name: 'Andheri' },
+          { id: 'S102', name: 'Pune Central' },
+          { id: 'S105', name: 'Bangalore' },
+        ];
+        document.getElementById('cc-gauges').innerHTML = stores.map((s, i) => {
+          const unit = d.monitoring_units?.find(u => u.store_id === s.id);
+          const t = unit?.latest_temp ?? (2.5 + Math.random() * 2).toFixed(1);
+          const breach = unit?.is_breach || (s.id === 'S101' && t > 8);
+          const cls = breach ? 'br' : (t > 6 ? 'warn' : 'ok');
+          return `<div class="card">
+        <div style="text-align:center">
+          <div style="font-size:12px;color:var(--g500);margin-bottom:8px">${s.id} · ${s.name}</div>
+          <div class="tv ${cls}">${parseFloat(t).toFixed(1)}°C</div>
+          <div style="font-size:12px;color:var(--g400);margin-top:6px">Target: 2–8°C</div>
+          <div style="margin-top:8px">
+            <span class="b ${breach ? 'bd' : 'bs'}">${breach ? '⚠️ BREACH' : '✅ Normal'}</span>
+          </div>
+          ${breach ? `<div style="margin-top:8px"><button class="btn btr sm" onclick="runScenarioById('cold_chain_breach')">🤖 Trigger AI Analysis</button></div>` : ''}
+        </div>
+      </div>`;
+        }).join('');
+
+        // Temperature chart S101
+        const allLogs = d.monitoring_units?.find(u => u.store_id === 'S101')?.readings || [];
+        const labels = allLogs.slice(-24).map(l => new Date(l.timestamp).getHours() + 'h');
+        const temps = allLogs.slice(-24).map(l => l.temperature);
+        if (tChrt) tChrt.destroy();
+        const ctx = document.getElementById('tchrt')?.getContext('2d');
+        if (ctx) {
+          tChrt = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels, datasets: [
+                { label: 'Temperature (°C)', data: temps, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.08)', tension: .4, fill: true, pointRadius: 2 },
+                { label: 'Max Safe (8°C)', data: Array(labels.length).fill(8), borderColor: '#dc2626', borderDash: [5, 5], pointRadius: 0, borderWidth: 1.5 },
+                { label: 'Min Safe (2°C)', data: Array(labels.length).fill(2), borderColor: '#16a34a', borderDash: [5, 5], pointRadius: 0, borderWidth: 1.5 },
+              ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', labels: { font: { size: 11 } } } }, scales: { y: { min: 0, max: 15, ticks: { font: { size: 10 } } } } }
+          });
+        }
+
+        // Safety logs
+        document.getElementById('cc-safety').innerHTML = (d.safety_logs || []).map(l => `
+      <div class="ai ${l.severity.toLowerCase() === 'high' ? 'high' : 'medium'}" style="margin-bottom:8px">
+        ${sev(l.severity)}
+        <div><div class="at">${l.issue_type}</div><div class="ad">${l.store_id} · ${l.medicine_id}</div><div class="am">${ft(l.reported_at)} · ${l.resolved ? '✅ Resolved' : '🔴 Open'}</div></div>
+      </div>`).join('') || noData('No safety incidents');
+
+      } catch (e) { err('cc-gauges', e.message); }
+    }
+
+    // ═══════════════════════════════════════════════
+    // INVENTORY
+    // ═══════════════════════════════════════════════
+    async function loadInventory() {
+      const s = document.getElementById('inv-sel');
+      if (ME.store_id && !s.value) { s.value = ME.store_id; }
+      const sid = s.value || 'S101';
+      loading('inv-content');
+      try {
+        const [inv, stockout, expiring] = await Promise.all([
+          req('/dashboard/store/' + sid),
+          fetch(API + '/dashboard/alerts?status=open&store_id=' + sid, { headers: { 'Authorization': 'Bearer ' + TOKEN } }).then(r => r.json()),
+          Promise.resolve(null)
+        ]);
+        const items = inv.inventory?.items || [];
+        document.getElementById('inv-content').innerHTML = `
+      <div class="g4 mb2">
+        <div class="kc kp"><div class="kv">${items.length}</div><div class="kl">SKUs Tracked</div><div class="ki">📦</div></div>
+        <div class="kc kd"><div class="kv">${items.filter(i => i.status === 'critical_low').length}</div><div class="kl">Critical Low</div><div class="ki">🔴</div></div>
+        <div class="kc kw"><div class="kv">${items.filter(i => i.status === 'expiry_warning').length}</div><div class="kl">Expiry Warning</div><div class="ki">⏰</div></div>
+        <div class="kc kw"><div class="kv">${items.filter(i => i.status === 'overstock').length}</div><div class="kl">Overstock</div><div class="ki">📤</div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="ct">Inventory Items – ${sid}</span><button class="btn btp sm" onclick="runScenarioById('stockout_risk')">🤖 AI Reorder Analysis</button></div>
+        <div class="tw">
+          <table class="dt">
+            <thead><tr><th>Medicine</th><th>Category</th><th>Qty</th><th>Threshold</th><th>Expiry</th><th>Status</th></tr></thead>
+            <tbody>${items.map(i => `
+              <tr>
+                <td style="font-weight:600">${i.medicine_name || i.medicine_id}</td>
+                <td><span class="b bg">${i.category || '–'}</span></td>
+                <td style="font-weight:700;color:${i.quantity < i.threshold ? 'var(--r)' : 'var(--g800)'}">${i.quantity}</td>
+                <td>${i.threshold}</td>
+                <td style="font-size:12px">${i.expiry || '–'}</td>
+                <td><span class="b ${i.status === 'critical_low' ? 'bd' : i.status === 'expiry_warning' ? 'bw' : i.status === 'overstock' ? 'bp' : 'bs'}">${i.status || 'ok'}</span></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+      } catch (e) { err('inv-content', e.message); }
+    }
+
+    // ═══════════════════════════════════════════════
+    // SUPPLY CHAIN
+    // ═══════════════════════════════════════════════
+    async function loadSupply() {
+      loading('sup-content');
+      try {
+        const d = await req('/dashboard/supply-chain');
+        const suppliers = d.supplier_performance?.suppliers || [];
+        const delays = d.active_delays?.delays || [];
+        const orders = d.recent_orders || [];
+        document.getElementById('sup-content').innerHTML = `
+      <div class="g2 mb2">
+        <div class="kc ${delays.length > 0 ? 'kd' : 'ks'}"><div class="kv">${delays.length}</div><div class="kl">Active Delays</div><div class="ki">🚚</div></div>
+        <div class="kc kp"><div class="kv">${orders.length}</div><div class="kl">Open Orders</div><div class="ki">📋</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="ch"><span class="ct">🏭 Supplier Performance</span></div>
+          <div class="tw"><table class="dt">
+            <thead><tr><th>Supplier</th><th>City</th><th>Rating</th><th>On-Time %</th><th>Status</th></tr></thead>
+            <tbody>${suppliers.map(s => `<tr>
+              <td style="font-weight:600">${s.name}</td><td>${s.city || '–'}</td>
+              <td>⭐ ${s.rating}</td>
+              <td><div style="display:flex;align-items:center;gap:6px">
+                <div style="flex:1;height:6px;background:var(--g200);border-radius:3px"><div style="width:${s.on_time_delivery_pct || 70}%;height:100%;background:${s.on_time_delivery_pct > 90 ? 'var(--g)' : s.on_time_delivery_pct > 75 ? 'var(--w)' : 'var(--r)'};border-radius:3px"></div></div>
+                <span style="font-size:11px;font-weight:600">${s.on_time_delivery_pct || '–'}%</span>
+              </div></td>
+              <td><span class="b ${s.status === 'excellent' || s.status === 'reliable' ? 'bs' : s.status === 'at_risk' ? 'bd' : 'bw'}">${s.status}</span></td>
+            </tr>`).join('')}</tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="ch"><span class="ct">⚠️ Delivery Delays</span></div>
+          ${delays.length ? delays.map(d2 => `
+            <div class="ai high" style="margin-bottom:8px">🚚
+              <div><div class="at">${d2.medicine} — ${d2.store_id}</div>
+              <div class="ad">Supplier: ${d2.supplier} · Delay: ${d2.delay_days} days</div>
+              <div class="am">${d2.impact}</div></div>
+            </div>`).join('') : noData('No delays ✅')}
+        </div>
+      </div>
+      <div class="card mt">
+        <div class="ch"><span class="ct">📋 Order Pipeline</span></div>
+        <div class="tw"><table class="dt">
+          <thead><tr><th>PO ID</th><th>Store</th><th>Medicine</th><th>Qty</th><th>Expected</th><th>Status</th></tr></thead>
+          <tbody>${orders.map(o => `<tr>
+            <td style="font-family:monospace;font-size:11px">${o.po_id}</td>
+            <td>${o.store_id}</td><td>${o.medicine_id}</td>
+            <td style="font-weight:600">${o.order_quantity}</td>
+            <td style="font-size:12px">${o.expected_delivery || '–'}</td>
+            <td><span class="b ${o.status === 'delivered' ? 'bs' : o.status === 'delayed' ? 'bd' : 'bw'}">${o.status}</span></td>
+          </tr>`).join('')}</tbody>
+        </table></div>
+      </div>`;
+      } catch (e) { err('sup-content', e.message); }
+    }
+
+    // ═══════════════════════════════════════════════
+    // INTER-STORE
+    // ═══════════════════════════════════════════════
+    async function loadInterStore() {
+      loading('is-content');
+      try {
+        const d = await req('/dashboard/inter-store');
+        const stores = d.store_summaries || [];
+        const transfers = d.transfer_recommendations || [];
+        document.getElementById('is-content').innerHTML = `
+      <div class="card mb2">
+        <div class="ch"><span class="ct">🗺️ Store Stock Comparison</span></div>
+        <div class="tw"><table class="dt">
+          <thead><tr><th>Store</th><th>City</th><th>SKUs</th><th>Critical Low</th><th>Overstock</th><th>Stockout Risk</th><th>Health</th></tr></thead>
+          <tbody>${stores.map(s => `<tr>
+            <td style="font-weight:700">${s.store_id}</td><td>${s.city}</td>
+            <td>${s.total_skus}</td>
+            <td style="color:${s.critical_low > 0 ? 'var(--r)' : 'var(--g)'}"><strong>${s.critical_low}</strong></td>
+            <td style="color:${s.overstock > 0 ? 'var(--w)' : 'var(--g)'}"><strong>${s.overstock}</strong></td>
+            <td style="color:${s.stockout_risk_count > 0 ? 'var(--r)' : 'var(--g)'}"><strong>${s.stockout_risk_count}</strong></td>
+            <td><span class="b ${s.critical_low > 0 ? 'bd' : s.overstock > 0 ? 'bw' : 'bs'}">${s.critical_low > 0 ? '⚠️ At Risk' : s.overstock > 0 ? '📤 Overstock' : '✅ OK'}</span></td>
+          </tr>`).join('')}</tbody>
+        </table></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="ch"><span class="ct">🔄 Stock Transfer Recommendations</span></div>
+          ${transfers.map(t => `
+            <div style="border:1px solid var(--g200);border-radius:10px;padding:14px;margin-bottom:10px">
+              <div style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px">
+                ${t.from_store} <span style="color:var(--g500)">${t.from_city}</span>
+                <span style="color:var(--p);font-size:18px">→</span>
+                ${t.to_store} <span style="color:var(--g500)">${t.to_city}</span>
+              </div>
+              <div style="font-size:13px;margin-top:6px"><strong>${t.medicine}</strong> · ${t.quantity} units</div>
+              <div style="font-size:12px;color:var(--g500);margin-top:4px">${t.reason}</div>
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <button class="btn btp sm" onclick="approveTransfer('${t.from_store}','${t.to_store}')">✅ Accept Transfer</button>
+                <span style="font-size:12px;color:var(--g);align-self:center">Saves ₹${t.estimated_saving_inr?.toLocaleString()}</span>
+              </div>
+            </div>`).join('') || noData('No transfer recommendations')}
+        </div>
+        <div class="card">
+          <div class="ch"><span class="ct">🦠 Disease Impact on Demand</span></div>
+          ${(d.active_disease_impact?.bulletins || []).map(b => `
+            <div style="border-left:3px solid var(--w);padding:10px 12px;margin-bottom:8px;background:var(--wl);border-radius:0 8px 8px 0">
+              <div style="font-size:13px;font-weight:700">${b.disease} — ${b.region}</div>
+              <div style="font-size:12px;color:var(--g600);margin-top:3px">${b.demand_impact || ''}</div>
+              <div style="font-size:11px;color:var(--g400);margin-top:2px">Source: ${b.source} · ${b.severity}</div>
+            </div>`).join('') || noData('No active disease impact')}
+        </div>
+      </div>`;
+      } catch (e) { err('is-content', e.message); }
+    }
+
+    function approveTransfer(from, to) {
+      showModal(`<div class="mt2">✅ Transfer Approved</div><p style="font-size:13px;color:var(--g600)">Stock transfer from <strong>${from}</strong> to <strong>${to}</strong> has been approved and will be executed within 24 hours.</p><br><button class="btn btp" onclick="closeModal()">Close</button>`);
+    }
+
+    // ═══════════════════════════════════════════════
+    // AGENT FLOW
+    // ═══════════════════════════════════════════════
+    async function loadTraces() {
+      loading('tr-list');
+      try {
+        const d = await req('/agents/traces?limit=20');
+        document.getElementById('tr-list').innerHTML = d.traces.length
+          ? d.traces.map(t => `
+          <div style="display:flex;align-items:center;gap:9px;padding:10px;border-radius:8px;cursor:pointer;transition:.15s;margin-bottom:3px" 
+               onmouseover="this.style.background='var(--g50)'" onmouseout="this.style.background=''"
+               onclick="showTrace('${t.trace_id}')">
+            <span class="b ${t.final_decision === 'SOMA' ? 'bso' : 'bpu'}">${t.final_decision || '?'}</span>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:600">${t.trigger_type}</div>
+              <div style="font-size:11px;color:var(--g400)">${ft(t.created_at)}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:12px;font-weight:600">${t.confidence_score ? (t.confidence_score * 100).toFixed(0) + '%' : '–'}</div>
+              <div style="font-size:10px;color:var(--g400)">${t.authority_gate === 'human' ? '👤 Human' : '⚙️ Auto'}</div>
+            </div>
+          </div>`).join('')
+          : noData('No traces yet. Run a scenario to generate traces.');
+      } catch (e) { err('tr-list', e.message); }
+    }
+
+    async function showTrace(tid) {
+      document.getElementById('tr-detail').innerHTML = '<div class="ld"><div class="sp"></div> Loading trace...</div>';
+      try {
+        const t = await req('/agents/traces/' + tid);
+        const steps = t.steps || [];
+        const iconMap = { Orchestrator: 'orc', Planner: 'pln', 'MCP Evidence Collector': 'mcp', Critic: 'crt', SOMA: 'som', PULSE: 'pls', 'Authority Gate': 'gate', 'Action Executor': 'exe' };
+        const emojiMap = { Orchestrator: '🎯', Planner: '📋', 'MCP Evidence Collector': '🔧', Critic: '⚖️', SOMA: '🧠', PULSE: '⚡', 'Authority Gate': '🔐', 'Action Executor': '✅' };
+        document.getElementById('tr-meta').innerHTML = `<span class="b ${t.final_decision === 'SOMA' ? 'bso' : 'bpu'}">${t.final_decision || '?'}</span> <span class="b bg">${t.authority_gate === 'human' ? '👤 Human Approval' : '⚙️ Auto'}</span>`;
+        document.getElementById('tr-detail').innerHTML = `
+      <div style="font-size:12px;color:var(--g500);margin-bottom:12px">
+        Trigger: <strong>${t.trigger_type}</strong> · Confidence: <strong>${t.confidence_score ? (t.confidence_score * 100).toFixed(0) + '%' : '–'}</strong> · ${ft(t.created_at)}
+      </div>
+      <div class="tf">
+        ${steps.map(s => {
+          const cls = iconMap[s.agent] || 'exe';
+          const em = emojiMap[s.agent] || '▶️';
+          const out = s.output ? JSON.stringify(s.output, null, 2).slice(0, 400) + (JSON.stringify(s.output).length > 400 ? '\n...' : '') : '—';
+          return `<div class="ts">
+            <div class="tsi ${cls}">${em}</div>
+            <div class="tsb">
+              <div class="tst">${s.agent}</div>
+              <div class="tsd">${out}</div>
+              ${s.duration_ms ? `<div class="tsm">⏱ ${s.duration_ms}ms</div>` : ''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+      ${t.recommendation ? `<div style="margin-top:14px;padding:12px;background:var(--g50);border-radius:8px;font-size:12px">
+        <strong>📋 Recommendation:</strong><br>
+        <pre style="white-space:pre-wrap;word-break:break-word;font-family:inherit;margin-top:6px;color:var(--g700)">${JSON.stringify(t.recommendation, null, 2).slice(0, 600)}</pre>
+      </div>`: ''}`;
+      } catch (e) { document.getElementById('tr-detail').innerHTML = `<p style="color:var(--r);padding:14px">${e.message}</p>`; }
+    }
+
+    // ═══════════════════════════════════════════════
+    // SCENARIOS
+    // ═══════════════════════════════════════════════
+    async function loadScenarios() {
+      loading('sc-grid');
+      try {
+        const d = await req('/agents/scenarios');
+        const icons = { cold_chain_breach: '🌡️', stockout_risk: '📦', demand_surge: '📈', supplier_delay: '🚚', disease_bulletin: '🦠', staff_shortage: '👨‍⚕️' };
+        const cats = { cold_chain_breach: 'PULSE', stockout_risk: 'SOMA', demand_surge: 'SOMA', supplier_delay: 'SOMA', disease_bulletin: 'SOMA', staff_shortage: 'PULSE' };
+        document.getElementById('sc-grid').innerHTML = d.scenarios.map(s => `
+      <div class="card" style="border:2px solid var(--g200);cursor:default">
+        <div style="font-size:28px;margin-bottom:10px">${icons[s.id] || '⚡'}</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:6px">${s.description.split('–')[0].trim()}</div>
+        <div style="font-size:12px;color:var(--g500);margin-bottom:10px">${s.description}</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span class="b ${['inventory', 'demand', 'suppl', 'compliance', 'disease'].some(k => s.trigger_type.includes(k)) ? 'bso' : 'bpu'}">
+            ${['inventory', 'demand', 'suppl', 'compliance', 'disease'].some(k => s.trigger_type.includes(k)) ? 'SOMA' : 'PULSE'}
+          </span>
+          <span class="b bg">${s.trigger_type}</span>
+        </div>
+        <button class="btn btp" style="width:100%" onclick="runScenario('${s.id}',this)">▶ Run Scenario</button>
+      </div>`).join('');
+      } catch (e) { err('sc-grid', e.message); }
+    }
+
+    function openNewScenarioModal() {
+      showModal(`
+    <div class="mt2">+ New Custom Scenario</div>
+    <div class="fg"><label class="fl">Scenario ID (unique)</label><input class="fi" id="nsc-id" placeholder="e.g. insulin_delay"></div>
+    <div class="fg"><label class="fl">Description</label><input class="fi" id="nsc-desc" placeholder="e.g. Insulin supply delay at S101"></div>
+    <div class="fg"><label class="fl">Trigger Type</label>
+      <select class="fse" id="nsc-type">
+        <option value="cold_chain_breach">Cold Chain Breach</option>
+        <option value="inventory_stockout_risk">Inventory Stockout Risk</option>
+        <option value="demand_forecast_update">Demand Forecast Update</option>
+        <option value="supplier_delivery_delay">Supplier Delivery Delay</option>
+        <option value="disease_bulletin_update">Disease Bulletin Update</option>
+        <option value="workforce_shortage">Workforce Shortage</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Trigger Data (JSON)</label>
+      <textarea class="pe" id="nsc-data" rows="4" style="font-size:11px">{"store_id":"S101", "medicine_id":"MED103"}</textarea>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btp" onclick="saveNewScenario()">Save Scenario</button>
+      <button class="btn bto" onclick="closeModal()">Cancel</button>
+    </div>`);
+    }
+
+    async function saveNewScenario() {
+      const id = document.getElementById('nsc-id').value;
+      const desc = document.getElementById('nsc-desc').value;
+      const type = document.getElementById('nsc-type').value;
+      const dataStr = document.getElementById('nsc-data').value;
+      if (!id || !desc || !dataStr) { alert('All fields required'); return; }
+      try {
+        const data = JSON.parse(dataStr);
+        await req('/agents/scenarios', { method: 'POST', body: JSON.stringify({ id, trigger_type: type, trigger_data: data, description: desc }) });
+        closeModal();
+        loadScenarios();
+        alert('✅ Scenario added!');
+      } catch (e) { alert('Error: ' + e.message); }
+    }
+
+    async function runScenario(id, btn) {
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Running...'; }
+      document.getElementById('sc-result').classList.remove('hidden');
+      document.getElementById('sc-body').innerHTML = '<div class="ld"><div class="sp"></div> Running multi-agent workflow...</div>';
+      try {
+        const d = await req('/agents/scenarios/' + id + '/run', { method: 'POST' });
+        renderScenarioResult(d);
+        if (btn) { btn.disabled = false; btn.textContent = '▶ Run Scenario'; }
+        loadTraces(); // Refresh traces list
+      } catch (e) {
+        document.getElementById('sc-body').innerHTML = `<p style="color:var(--r);padding:14px">${e.message}</p>`;
+        if (btn) { btn.disabled = false; btn.textContent = '▶ Run Scenario'; }
+      }
+    }
+
+    async function runScenarioById(id) { go('scenarios'); setTimeout(() => { loadScenarios(); setTimeout(() => runScenario(id), 800); }, 200); }
+
+    function renderScenarioResult(d) {
+      document.getElementById('sc-badge').innerHTML = `
+    <span class="b ${d.decision === 'SOMA' ? 'bso' : 'bpu'}">${d.decision || '?'}</span>
+    <span class="b ${d.authority_gate === 'human' ? 'bw' : 'bs'}" style="margin-left:5px">${d.authority_gate === 'human' ? '👤 Human Approval' : '⚙️ Auto-Execute'}</span>
+    <span class="b bg" style="margin-left:5px">${d.confidence ? (d.confidence * 100).toFixed(0) + '%' : ''}</span>`;
+      document.getElementById('sc-body').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--g500);margin-bottom:8px">WORKFLOW SUMMARY</div>
+        <div style="font-size:13px;line-height:1.7">
+          <div>🔍 Trace ID: <code>${d.trace_id}</code></div>
+          <div>📊 Steps: ${d.steps_count} agents executed</div>
+          <div>⚖️ Decision: <strong>${d.decision}</strong></div>
+          <div>🎯 Confidence: <strong>${d.confidence ? (d.confidence * 100).toFixed(0) + '%' : '–'}</strong></div>
+          <div>🔐 Authority Gate: <strong>${d.authority_gate}</strong></div>
+          <div style="margin-top:8px">✅ Status: <span class="b bs">Completed</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--g500);margin-bottom:8px">RECOMMENDATION</div>
+        <div style="font-size:12px;background:var(--g50);padding:12px;border-radius:8px;line-height:1.6;color:var(--g700)">${d.recommendation_summary || '—'}</div>
+        ${d.requires_approval ? `<div style="margin-top:10px;padding:10px;background:var(--wl);border-radius:8px;border-left:3px solid var(--w)">
+          <div style="font-size:12px;font-weight:700;color:var(--w)">⚠️ Human Approval Required</div>
+          <div style="font-size:12px;color:var(--g600);margin-top:4px">This action exceeds automation thresholds. Check the Approvals queue.</div>
+          <button class="btn btw sm" style="margin-top:8px" onclick="go('approvals')">→ Go to Approvals</button>
+        </div>`: ''}
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <button class="btn bto sm" onclick="showTrace('${d.trace_id}');go('agentflow')">🔍 View Full Agent Trace →</button>
+    </div>`;
+    }
+
+    // ═══════════════════════════════════════════════
+    // APPROVALS
+    // ═══════════════════════════════════════════════
+    async function loadApprovals(status = 'pending', btn = null) {
+      if (btn) { document.querySelectorAll('.tg button').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+      loading('ap-content');
+      try {
+        const d = await req('/agents/approvals?status=' + status);
+        const aps = d.approvals || [];
+        document.getElementById('ap-content').innerHTML = aps.length
+          ? aps.map(a => {
+            const recData = a.action_data || {};
+            const gateInfo = recData._authority_gate || {};
+            return `<div class="card mb2">
+            <div style="display:flex;align-items:flex-start;gap:14px">
+              <div style="font-size:28px">⚖️</div>
+              <div style="flex:1">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                  <span style="font-size:14px;font-weight:700">${a.action_type}</span>
+                  <span class="b ${a.status === 'pending' ? 'bw' : a.status === 'approved' ? 'bs' : 'bd'}">${a.status}</span>
+                  <span class="b bg">Requires: ${a.required_role}</span>
+                </div>
+                <div style="font-size:12px;color:var(--g600);margin-bottom:8px">
+                  ${gateInfo.reason || 'Human oversight required for this action'}
+                </div>
+                <div style="font-size:11px;color:var(--g400);margin-bottom:10px">
+                  Trace: <code>${a.trace_id}</code> · Requested: ${ft(a.requested_at)}
+                  ${a.decided_by ? ` · Decided by: ${a.decided_by}` : ''}
+                </div>
+                ${a.status === 'pending' ? `
+                  <div style="display:flex;gap:8px">
+                    <button class="btn btg" onclick="decide('${a.approval_id}','approved')">✅ Approve</button>
+                    <button class="btn btr" onclick="decide('${a.approval_id}','rejected')">❌ Reject</button>
+                    <button class="btn bto sm" onclick="showTrace('${a.trace_id}');go('agentflow')">🔍 View Evidence</button>
+                  </div>`: ''}
+              </div>
+            </div>
+          </div>`;
+          }).join('')
+          : noData(`No ${status} approvals`);
+      } catch (e) { err('ap-content', e.message); }
+    }
+
+    async function decide(aid, decision) {
+      const notes = decision === 'rejected' ? prompt('Reason for rejection (optional):') || '' : '';
+      try {
+        const d = await req('/agents/approvals/' + aid + '/decide', { method: 'POST', body: JSON.stringify({ decision, notes }) });
+        alert(`✅ Action ${decision}. Decided by: ${d.decided_by}`);
+        loadApprovals('pending');
+        document.getElementById('apb').textContent = '…';
+      } catch (e) { alert('Error: ' + e.message); }
+    }
+
+    // ═══════════════════════════════════════════════
+    // COMPLIANCE
+    // ═══════════════════════════════════════════════
+    async function loadCompliance() {
+      loading('co-content');
+      try {
+        const d = await req('/dashboard/compliance');
+        document.getElementById('co-content').innerHTML = `
+      <div class="g3 mb2">
+        <div class="kc kp"><div class="kv">${d.regulatory_rules?.length || 0}</div><div class="kl">Active Rules</div><div class="ki">📜</div></div>
+        <div class="kc ${d.unresolved_safety_issues?.length > 0 ? 'kd' : 'ks'}"><div class="kv">${d.unresolved_safety_issues?.length || 0}</div><div class="kl">Safety Issues</div><div class="ki">⚠️</div></div>
+        <div class="kc kw"><div class="kv">${d.pending_cdsco_reports || 0}</div><div class="kl">Pending CDSCO Reports</div><div class="ki">📋</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="ch"><span class="ct">📜 Regulatory Rules (3 Categories)</span></div>
+          ${(d.regulatory_rules || []).map(r => `
+            <div style="padding:10px;border-left:3px solid ${r.rule_type === 'drug_safety' ? 'var(--r)' : r.rule_type === 'pharmacy_compliance' ? 'var(--p)' : 'var(--w)'};margin-bottom:8px;background:var(--g50);border-radius:0 8px 8px 0">
+              <div style="display:flex;gap:6px;align-items:center">
+                <span class="b bg" style="font-size:10px">${r.rule_type.replace(/_/g, ' ')}</span>
+                <span class="b ${sevCls(r.severity)}">${r.severity}</span>
+              </div>
+              <div style="font-size:13px;font-weight:700;margin-top:5px">${r.rule_name}</div>
+              <div style="font-size:12px;color:var(--g600);margin-top:3px">${r.description}</div>
+            </div>`).join('')}
+        </div>
+        <div class="card">
+          <div class="ch"><span class="ct">🚨 Unresolved Safety Issues</span></div>
+          ${(d.unresolved_safety_issues || []).map(l => `
+            <div class="ai high" style="margin-bottom:8px">
+              ${sev(l.severity)}
+              <div><div class="at">${l.issue_type}</div>
+              <div class="ad">${l.store_id} · ${l.medicine_id}</div>
+              <div class="am">${ft(l.reported_at)}</div></div>
+            </div>`).join('') || noData('No unresolved safety issues ✅')}
+          <div style="margin-top:12px">
+            <button class="btn bto sm" onclick="ragSearch()">🔍 Search Regulatory KB</button>
+          </div>
+        </div>
+      </div>`;
+      } catch (e) { err('co-content', e.message); }
+    }
+
+    async function ragSearch() {
+      const q = prompt('Search the regulatory knowledge base:');
+      if (!q) return;
+      try {
+        const d = await req('/agents/rag/search?query=' + encodeURIComponent(q));
+        showModal(`<div class="mt2">🔍 RAG Search: "${q}"</div>
+      <p style="font-size:12px;color:var(--g500);margin-bottom:12px">${d.results_count} result(s) found</p>
+      ${(d.results || []).map(r => `<div style="padding:10px;background:var(--g50);border-radius:8px;margin-bottom:8px">
+        <div style="font-size:12px;font-weight:600;color:var(--p)">[${r.metadata?.entity_type || 'general'}] Score: ${(r.relevance_score * 100).toFixed(0)}%</div>
+        <div style="font-size:13px;margin-top:4px">${r.document}</div>
+      </div>`).join('')}
+      <button class="btn btp" style="margin-top:10px" onclick="closeModal()">Close</button>`);
+      } catch (e) { alert(e.message); }
+    }
+
+    // ═══════════════════════════════════════════════
+    // DISEASE SURVEILLANCE
+    // ═══════════════════════════════════════════════
+    async function loadDisease() {
+      loading('di-content');
+      try {
+        const d = await req('/dashboard/compliance'); // Has bulletins
+        const bulletins = d.active_bulletins || [];
+        document.getElementById('di-content').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        ${bulletins.map(b => `
+          <div class="card" style="border-top:4px solid ${b.severity === 'High' ? 'var(--r)' : b.severity === 'Moderate' ? 'var(--w)' : 'var(--p)'}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+              <span style="font-size:16px;font-weight:800">${b.disease_name}</span>
+              <span class="b ${b.severity === 'High' ? 'bd' : 'bw'}">${b.severity}</span>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:8px">
+              <span class="b bg">📍 ${b.region}</span>
+              <span class="b bg">📡 ${b.source}</span>
+            </div>
+            <div style="font-size:13px;color:var(--g600);line-height:1.55;margin-bottom:10px">${b.description}</div>
+            <div style="font-size:11px;color:var(--g400)">${ft(b.published_at)}</div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn btp sm" onclick="runScenarioById('disease_bulletin')">🤖 AI Demand Analysis</button>
+            </div>
+          </div>`).join('')}
+      </div>
+      <div class="card mt" style="background:linear-gradient(135deg,#eff6ff,#f0fdf4)">
+        <div class="ch"><span class="ct">💡 How Disease Surveillance Feeds AI</span></div>
+        <div style="font-size:13px;line-height:1.7;color:var(--g700)">
+          1. <strong>ICMR/MOHFW bulletins</strong> are ingested and stored as active signals<br>
+          2. <strong>SOMA agent</strong> uses outbreak data to forecast demand spikes (+30–65%)<br>
+          3. <strong>Reorder thresholds increase 50%</strong> for affected medicines<br>
+          4. <strong>Authority Gate</strong> flags large reorders (>3x) for Operations Manager approval<br>
+          5. <strong>RAG system</strong> provides disease-specific drug management guidelines
+        </div>
+      </div>`;
+      } catch (e) { err('di-content', e.message); }
+    }
+
+    // ═══════════════════════════════════════════════
+    // KPIs
+    // ═══════════════════════════════════════════════
+    async function loadKPIs() {
+      loading('kp-content');
+      try {
+        const d = await req('/dashboard/kpis');
+        document.getElementById('kp-content').innerHTML = `
+      <div class="g4 mb2">
+        <div class="kc ks"><div class="kv">${d.stock_availability_pct}%</div><div class="kl">Stock Availability</div><div class="ki">📦</div></div>
+        <div class="kc kp"><div class="kv">${d.forecast_accuracy_pct}%</div><div class="kl">Forecast Accuracy</div><div class="ki">📈</div></div>
+        <div class="kc ${d.cold_chain_compliance_pct < 95 ? 'kw' : 'ks'}"><div class="kv">${d.cold_chain_compliance_pct}%</div><div class="kl">Cold Chain Compliance</div><div class="ki">🌡️</div></div>
+        <div class="kc ks"><div class="kv">${d.prescription_verification_pct}%</div><div class="kl">Rx Verification</div><div class="ki">✅</div></div>
+      </div>
+      <div class="g4 mb2">
+        <div class="kc kp"><div class="kv">${d.total_agent_traces}</div><div class="kl">Agent Traces Run</div><div class="ki">🤖</div></div>
+        <div class="kc ks"><div class="kv">${d.auto_resolved_pct}%</div><div class="kl">Auto-Resolved</div><div class="ki">⚙️</div></div>
+        <div class="kc kw"><div class="kv">${d.human_escalation_pct}%</div><div class="kl">Human Escalations</div><div class="ki">👤</div></div>
+        <div class="kc kp"><div class="kv">${d.avg_alert_resolution_mins}m</div><div class="kl">Avg Resolution Time</div><div class="ki">⏱️</div></div>
+      </div>
+      <div class="g3">
+        <div class="kc ks"><div class="kv">${d.stores_healthy}</div><div class="kl">Stores Healthy</div><div class="ki">✅</div></div>
+        <div class="kc kw"><div class="kv">${d.stores_warning}</div><div class="kl">Stores Warning</div><div class="ki">⚠️</div></div>
+        <div class="kc kd"><div class="kv">${d.stores_critical}</div><div class="kl">Stores Critical</div><div class="ki">🚨</div></div>
+      </div>
+      <div class="card mt">
+        <div class="ch"><span class="ct">📊 Authority Gate Breakdown</span></div>
+        <div style="display:flex;gap:20px;align-items:center;padding:10px 0">
+          <div style="flex:1">
+            <div style="height:12px;background:var(--g200);border-radius:6px;overflow:hidden">
+              <div style="width:${d.auto_resolved_pct}%;height:100%;background:var(--g);border-radius:6px"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:12px">
+              <span style="color:var(--g)">⚙️ System Auto: ${d.auto_resolved_pct}%</span>
+              <span style="color:var(--w)">👤 Human Required: ${d.human_escalation_pct}%</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+      } catch (e) { err('kp-content', e.message); }
+    }
+
+    // ═══════════════════════════════════════════════
+    // CHAT
+    // ═══════════════════════════════════════════════
+    async function loadChatStores() {
+      try {
+        const d = await req('/chat/stores-list');
+        const sel = document.getElementById('chat-tgt');
+        d.forEach(s => { const o = document.createElement('option'); o.value = s.store_id; o.textContent = `${s.store_id} – ${s.store_name}`; sel.appendChild(o); });
+      } catch (e) { }
+    }
+
+    function setCT(type, btn) {
+      CT = type;
+      document.querySelectorAll('.ct2').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('store-row').style.display = type === 'store_to_store' ? 'block' : 'none';
+      loadSuggestedQueries();
+    }
+
+    function loadSuggestedQueries() {
+      const container = document.getElementById('sq-container');
+      if (!container) return;
+      const role = ME ? ME.role : 'store_manager';
+      // Role-based queries per chat type
+      const byRole = {
+        system_admin: {
+          store_to_ai: ["Network-wide stockout risk summary", "Which store has surplus Insulin?", "Cold chain status across all stores", "Top compliance violations this week"],
+          store_to_store: ["Stock availability for MED105 at S102", "Transfer 50 units of MED102 from S103", "Is cold chain stable at S101?"],
+          store_to_hq: ["Full demand forecast for Q2", "Approve bulk reorder for insulin", "Escalate supplier delay for S104"]
+        },
+        ops_manager: {
+          store_to_ai: ["Which stores have critical stockouts?", "Forecast demand for Amoxicillin", "Supply chain delay risks", "Overstock analysis across network"],
+          store_to_store: ["Request 30 units of MED101 from S103", "Confirm surplus at S102", "Cold chain breach status S101"],
+          store_to_hq: ["Request emergency reorder for MED102", "Report inter-store transfer completed", "Supplier performance update"]
+        },
+        compliance_lead: {
+          store_to_ai: ["Regulatory rules for cold chain medicines", "Expiring batches in the next 30 days", "CDSCO reporting requirements", "Non-compliant storage at S101"],
+          store_to_store: ["Confirm quarantine for MED103 batch B401", "Cold chain compliance check"],
+          store_to_hq: ["Report compliance breach at S101", "Request regulatory guidance for Insulin storage", "Audit log for last 7 days"]
+        },
+        store_manager: {
+          store_to_ai: ["Stock availability for MED105", "My store stockout risks", "Expiring medicines this month", "Staff availability today"],
+          store_to_store: ["Request 50 units of MED102", "Is your cold chain stable?", "Stock of Azithromycin?"],
+          store_to_hq: ["Report fridge malfunction", "Request replenishment for MED102", "Staff shortage escalation"]
+        },
+        pharmacist: {
+          store_to_ai: ["Stock of Azithromycin 500mg?", "Dosage guidelines for Amoxicillin", "Expiring batches this week", "Cold chain storage rules"],
+          store_to_store: ["Can you spare Paracetamol syrup?", "Insulin stock at your branch?"],
+          store_to_hq: ["Request prescription medicine restock", "Report drug shortage", "Ask about substitute medicines"]
+        }
+      };
+      const fallback = {
+        store_to_ai: ["Show critical stockouts", "Which store has surplus Insulin?", "Cold chain status"],
+        store_to_store: ["Stock availability for MED105", "Request 50 units of MED102"],
+        store_to_hq: ["Report sensor malfunction", "Request replenishment"]
+      };
+      const roleQueries = byRole[role] || fallback;
+      const relevant = roleQueries[CT] || [];
+      container.innerHTML = relevant.map(q => `<button class="sq-btn" onclick="quickQuery('${q}')">${q}</button>`).join('');
+    }
+
+    function quickQuery(q) {
+      const inp = document.getElementById('ci');
+      inp.value = q;
+      sendChat();
+    }
+
+    async function sendChat() {
+      const inp = document.getElementById('ci');
+      const msg = inp.value.trim();
+      if (!msg) return;
+      inp.value = '';
+      const target = CT === 'store_to_store' ? document.getElementById('chat-tgt').value : '';
+      appendMsg('user', msg, 'You');
+
+      const flowId = 'f-' + Date.now();
+      appendFlow(flowId, null, null, '');
+
+      const sendBtn = document.getElementById('send-btn');
+      sendBtn.disabled = true; sendBtn.textContent = '...';
+
+      try {
+        // Stage 1: RAG (simulated transition for visual)
+        await new Promise(r => setTimeout(r, 600));
+        document.getElementById(flowId + '-ctx').classList.add('active');
+
+        // Stage 2: MCP
+        await new Promise(r => setTimeout(r, 800));
+        document.getElementById(flowId + '-ai').classList.add('active');
+
+        const d = await req('/chat/send', { method: 'POST', body: JSON.stringify({ session_id: SID, message: msg, target_store_id: target || null, message_type: CT }) });
+
+        // Update agent name + confidence from real backend response
+        const agentEl = document.getElementById(flowId + '-agent-name');
+        if (agentEl) agentEl.textContent = d.agent_used || 'AI';
+        const confEl = document.getElementById(flowId + '-conf');
+        if (confEl) confEl.textContent = d.confidence_score ? Math.round(d.confidence_score * 100) + '%' : '—';
+        const agentColor = d.agent_used === 'PULSE' ? '#dc2626' : d.agent_used === 'SOMA' ? '#2563eb' : '#6b7280';
+        const aiStep = document.getElementById(flowId + '-ai');
+        if (aiStep) { aiStep.style.borderColor = agentColor; aiStep.style.color = agentColor; }
+        if (d.agent_reasoning) {
+          const flowDiv = document.getElementById(flowId + '-flow');
+          if (flowDiv) {
+            const rn = flowDiv.querySelector('div[style*="10px"]');
+            if (rn) rn.textContent = d.agent_reasoning;
+          }
+        }
+
+        appendMsg('assistant', d.response, d.agent_used);
+      } catch (e) { appendMsg('assistant', '⚠️ Error: ' + e.message, 'System'); }
+
+      sendBtn.disabled = false; sendBtn.textContent = 'Send';
+    }
+
+    function ckd(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); } }
+
+    function renderMarkdown(text) {
+      if (!text) return '';
+      let html = text
+        // Bold: **text** or __text__
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/__(.*?)__/g, '<strong>$1</strong>')
+        // Italic: *text* or _text_
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/_(.*?)_/g, '<em>$1</em>')
+        // Bullets: -, *, • at start of line
+        .replace(/^\s*[-*•]\s+(.*)/gm, '<li>$1</li>');
+
+      // Wrap adjacent <li> tags in <ul>
+      html = html.replace(/(<li>.*<\/li>\n?)+/g, match => {
+        return `<ul style="margin:8px 0 8px 20px; padding:0; list-style-type: disc;">${match}</ul>`;
+      });
+
+      // Newlines to <br> (only if not already inside a tag)
+      return html.replace(/\n/g, '<br>');
+    }
+
+    function appendMsg(role, text, agent) {
+      const c = document.getElementById('chat-msgs');
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      div.innerHTML = `<div class="bub">${renderMarkdown(text)}</div><div class="mmeta">${agent} · ${new Date().toLocaleTimeString()}</div>`;
+      c.appendChild(div);
+      c.scrollTop = c.scrollHeight;
+    }
+
+    function appendFlow(id, agentName, confidence, reasoning) {
+      const c = document.getElementById('chat-msgs');
+      const div = document.createElement('div');
+      div.className = 'msg assistant';
+      div.id = id + '-flow';
+      div.style.marginBottom = '4px';
+      const agentColor = agentName === 'PULSE' ? '#dc2626' : agentName === 'SOMA' ? '#2563eb' : '#6b7280';
+      const confPct = confidence ? Math.round(confidence * 100) + '%' : '...';
+      const agentLabel = agentName || '...';
+      div.innerHTML = `
+        <div class="chat-flow" style="margin:0;max-width:400px">
+          <div class="flow-step active" id="${id}-rag">🔍 RAG</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step" id="${id}-ctx">📦 MCP</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step" id="${id}-ai" style="border-color:${agentColor};color:${agentColor}">
+            🤖 <span id="${id}-agent-name">${agentLabel}</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step" style="border-color:#059669;color:#059669;font-weight:700" id="${id}-conf">${confPct}</div>
+        </div>
+        ${reasoning ? `<div style="font-size:10px;color:var(--g400);margin-top:3px;padding-left:4px">${reasoning}</div>` : ''}`;
+      c.appendChild(div);
+      c.scrollTop = c.scrollHeight;
+    }
+
+    // ═══════════════════════════════════════════════
+    // PROMPT LAB
+    // ═══════════════════════════════════════════════
+    let promptCompareSet = new Set();
+
+    async function loadPrompts() {
+      const cat = document.getElementById('pr-cat').value;
+      loading('pr-list');
+      promptCompareSet.clear();
+      document.getElementById('pr-compare-bar')?.remove();
+      try {
+        const d = await req('/prompts/' + (cat ? '?category=' + cat : ''));
+        const catColors = { orchestrator: '#0ea5e9', planner: '#a855f7', critic: '#f97316', soma: '#2563eb', pulse: '#dc2626' };
+        document.getElementById('pr-list').innerHTML = d.prompts.map(p => `
+      <div style="padding:10px;border-radius:8px;border:2px solid ${p.is_deployed ? 'var(--g)' : 'var(--g200)'};margin-bottom:6px;transition:.15s;background:${p.is_deployed ? 'var(--gl)' : 'var(--g50)'}">
+        <div style="display:flex;align-items:center;gap:8px">
+          <input type="checkbox" id="cmp-${p.prompt_id}" onchange="toggleCompare('${p.prompt_id}')" style="cursor:pointer">
+          <div style="flex:1;cursor:pointer" onclick="editPrompt('${p.prompt_id}')">
+            <div style="display:flex;align-items:center;gap:6px">
+              <span style="width:8px;height:8px;border-radius:50%;background:${catColors[p.category] || '#888'};flex-shrink:0"></span>
+              <span style="font-size:13px;font-weight:700">${p.prompt_name}</span>
+              <span style="margin-left:auto;font-size:10px;color:var(--g500)">v${p.version}</span>
+            </div>
+            <div style="display:flex;gap:5px;margin-top:5px">
+              <span class="b bg" style="font-size:10px">${p.category}</span>
+              ${p.is_deployed ? '<span class="b bs" style="font-size:10px">🚀 Deployed</span>' : ''}
+              ${p.is_active ? '<span class="b bp" style="font-size:10px">Active</span>' : ''}
+            </div>
+            <div style="font-size:11px;color:var(--g500);margin-top:4px">${p.content_preview || ''}</div>
+          </div>
+        </div>
+      </div>`).join('') || noData('No prompts yet');
+      } catch (e) { err('pr-list', e.message); }
+    }
+
+    function toggleCompare(pid) {
+      if (promptCompareSet.has(pid)) promptCompareSet.delete(pid);
+      else {
+        if (promptCompareSet.size >= 2) {
+          // Uncheck the oldest
+          const oldest = [...promptCompareSet][0];
+          promptCompareSet.delete(oldest);
+          const el = document.getElementById('cmp-' + oldest);
+          if (el) el.checked = false;
+        }
+        promptCompareSet.add(pid);
+      }
+      const bar = document.getElementById('pr-compare-bar');
+      if (promptCompareSet.size === 2) {
+        if (!bar) {
+          const b = document.createElement('div');
+          b.id = 'pr-compare-bar';
+          b.style.cssText = 'position:sticky;bottom:0;background:var(--p);color:#fff;padding:8px 12px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-top:8px';
+          b.innerHTML = '<span>📊 2 prompts selected</span><button class="btn" style="background:#fff;color:var(--p);font-size:12px" onclick="runCompare()">Compare →</button>';
+          document.getElementById('pr-list').appendChild(b);
+        }
+      } else if (bar) { bar.remove(); }
+    }
+
+    async function runCompare() {
+      const [idA, idB] = [...promptCompareSet];
+      try {
+        const d = await req(`/prompts/compare/${idA}/${idB}`);
+        const pa = d.prompt_a, pb = d.prompt_b;
+        showModal(`
+          <div class="mt2">📊 Prompt Compare: v${pa.version} vs v${pb.version}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+            <div>
+              <div style="font-size:11px;font-weight:700;margin-bottom:6px">${pa.prompt_name} — v${pa.version} ${pa.is_deployed ? '🚀' : ''}</div>
+              <textarea readonly class="pe" rows="12" style="font-size:11px">${pa.content}</textarea>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:700;margin-bottom:6px">${pb.prompt_name} — v${pb.version} ${pb.is_deployed ? '🚀' : ''}</div>
+              <textarea readonly class="pe" rows="12" style="font-size:11px">${pb.content}</textarea>
+            </div>
+          </div>
+          <button class="btn bto" onclick="closeModal()" style="margin-top:12px">Close</button>`);
+      } catch (e) { alert(e.message); }
+    }
+
+    let activePromptId = null;
+
+    async function editPrompt(pid) {
+      activePromptId = pid;
+      try {
+        const p = await req('/prompts/' + pid);
+        document.getElementById('pr-edit-title').textContent = `✏️ ${p.prompt_name} v${p.version}`;
+        document.getElementById('pr-editor').innerHTML = `
+      <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
+        <span class="b bg">${p.category}</span>
+        <span class="b bg">v${p.version}</span>
+        ${p.is_deployed ? '<span class="b bs">🚀 Deployed — Live in Production</span>' : '<span class="b bd">Not Deployed</span>'}
+        ${p.is_active ? '<span class="b bp">Active</span>' : ''}
+      </div>
+      ${p.is_deployed ? '<div style="font-size:11px;color:var(--g500);margin-bottom:8px;background:var(--gl);padding:8px;border-radius:6px">ℹ️ This is the currently deployed prompt for the <strong>${p.category}</strong> agent. Only one version per category can be deployed at a time.</div>' : ''}
+      <div class="fg"><label class="fl">Prompt Content</label>
+        <textarea class="pe" id="pe-content" rows="10">${p.content || ''}</textarea>
+      </div>
+      <div class="fg"><label class="fl">Test Variables (JSON)</label>
+        <textarea class="pe" id="pe-test-vars" rows="3" style="font-size:11px">{"trigger_type":"cold_chain_breach","store_id":"S101"}</textarea>
+      </div>
+      <div id="pr-test-result"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn btp" onclick="testPrompt('${pid}')">🧪 Test Prompt</button>
+        ${!p.is_deployed && ME.role === 'system_admin' ? `<button class="btn btg" onclick="deployPrompt('${pid}')">🚀 Deploy</button>` : ''}
+        <button class="btn bto" onclick="openNewPrompt()">+ New Version</button>
+        ${ME.role === 'system_admin' ? `<button class="btn" style="background:var(--rl);color:var(--r);border:1px solid var(--r);padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer" onclick="deletePrompt('${pid}')">🗑️ Delete</button>` : ''}
+      </div>`;
+      } catch (e) { alert(e.message); }
+    }
+
+    async function testPrompt(pid) {
+      const btn = event.target; btn.disabled = true; btn.textContent = 'Testing...';
+      const resultDiv = document.getElementById('pr-test-result');
+      resultDiv.innerHTML = '<div class="ld"><div class="sp"></div> Running prompt through AI...</div>';
+      try {
+        const vars = JSON.parse(document.getElementById('pe-test-vars').value || '{}');
+        const d = await req('/prompts/test', { method: 'POST', body: JSON.stringify({ prompt_id: pid, test_input: vars }) });
+        resultDiv.innerHTML = `<div style="margin-top:12px;padding:12px;background:var(--g50);border-radius:8px;border-left:3px solid var(--g)">
+      <div style="font-size:12px;font-weight:700;color:var(--g);margin-bottom:6px">✅ Test Result</div>
+      <div style="font-size:12px;color:var(--g700);white-space:pre-wrap;line-height:1.6">${d.ai_response || d.error || JSON.stringify(d)}</div>
+    </div>`;
+      } catch (e) { resultDiv.innerHTML = `<p style="color:var(--r);font-size:12px;margin-top:8px">Error: ${e.message}</p>`; }
+      btn.disabled = false; btn.textContent = '🧪 Test Prompt';
+    }
+
+    async function deployPrompt(pid) {
+      if (!confirm('Deploy this prompt version to production? The currently deployed version will be deactivated.')) return;
+      try {
+        const d = await req('/prompts/' + pid + '/deploy', { method: 'POST' });
+        alert('✅ ' + d.message);
+        loadPrompts();
+        editPrompt(pid);
+      } catch (e) { alert(e.message); }
+    }
+
+    async function deletePrompt(pid) {
+      if (!confirm('Delete this prompt? This cannot be undone.')) return;
+      try {
+        await req('/prompts/' + pid, { method: 'DELETE' });
+        document.getElementById('pr-editor').innerHTML = noData('Select a prompt');
+        document.getElementById('pr-edit-title').textContent = 'Prompt Editor';
+        loadPrompts();
+      } catch (e) { alert('❌ ' + e.message); }
+    }
+
+    function openNewPrompt() {
+      showModal(`
+    <div class="mt2">+ New Prompt Version</div>
+    <div class="fg"><label class="fl">Prompt Name</label><input class="fi" id="np-name" placeholder="e.g. SOMA Demand Analysis v2"></div>
+    <div class="fg"><label class="fl">Category</label>
+      <select class="fse" id="np-cat"><option value="soma">SOMA</option><option value="pulse">PULSE</option><option value="orchestrator">Orchestrator</option><option value="critic">Critic</option><option value="planner">Planner</option></select>
+    </div>
+    <div class="fg"><label class="fl">Description</label><input class="fi" id="np-desc" placeholder="What this prompt does..."></div>
+    <div class="fg"><label class="fl">Prompt Content</label><textarea class="pe" id="np-content" rows="8" placeholder="Write your prompt here. Use {variable} for dynamic values."></textarea></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btp" onclick="saveNewPrompt()">Save Prompt</button>
+      <button class="btn bto" onclick="closeModal()">Cancel</button>
+    </div>`);
+    }
+
+    async function saveNewPrompt() {
+      const name = document.getElementById('np-name').value;
+      const cat = document.getElementById('np-cat').value;
+      const desc = document.getElementById('np-desc').value;
+      const content = document.getElementById('np-content').value;
+      if (!name || !content) { alert('Name and content are required'); return; }
+      try {
+        const d = await req('/prompts/', { method: 'POST', body: JSON.stringify({ prompt_name: name, category: cat, description: desc, content }) });
+        closeModal();
+        loadPrompts();
+        alert(`✅ Prompt created! Version ${d.version}`);
+      } catch (e) { alert(e.message); }
+    }
+
+    // ═══════════════════════════════════════════════
+    // CHARTS
+    // ═══════════════════════════════════════════════
+    function renderSalesChart(canvasId, data) {
+      setTimeout(() => {
+        const ctx = document.getElementById(canvasId)?.getContext('2d');
+        if (!ctx) return;
+        const labels = data.map(d => d.date?.slice(5) || d.date || '');
+        const vals = data.map(d => d.quantity || d.transactions || 0);
+        new Chart(ctx, {
+          type: 'bar',
+          data: { labels, datasets: [{ label: 'Sales Qty', data: vals, backgroundColor: 'rgba(37,99,235,0.75)', borderRadius: 4 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { font: { size: 10 } } }, x: { ticks: { font: { size: 10 } } } } }
+        });
+      }, 100);
+    }
+
+    // ═══════════════════════════════════════════════
+    // MODAL
+    // ═══════════════════════════════════════════════
+    function showModal(html) {
+      document.getElementById('modal-body').innerHTML = html;
+      document.getElementById('modal').classList.remove('hidden');
+    }
+    function closeModal() { document.getElementById('modal').classList.add('hidden'); }
+
+    // ═══════════════════════════════════════════════
+    // HELPERS
+    // ═══════════════════════════════════════════════
+    function noData(msg) { return `<p style="color:var(--g400);font-size:13px;padding:14px;text-align:center">${msg}</p>`; }
+
+    // ═══════════════════════════════════════════════
+    // INIT
+    // ═══════════════════════════════════════════════
+    window.onload = () => {
+      loadUsers();
+      if (TOKEN && ME) initApp();
+    };
+  </script>
+</body>
+
+</html>

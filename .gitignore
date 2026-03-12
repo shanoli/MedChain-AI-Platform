@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Database
+*.db
+*.sqlite3
+
+# ChromaDB
+chroma_db/
+chroma_data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+custom_scenarios.json
+logs/
+*.log
+node_modules/
+dist/
+build/
+.agent/
+.gemini/
+brain/
