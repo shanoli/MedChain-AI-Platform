@@ -32,3 +32,8 @@ This document summarizes the technical steps taken to implement and fix features
 ## 6. Observability
 - **LangSmith Integration**: Configured LangSmith for tracing and observability by setting up the necessary environment variables (`LANGCHAIN_TRACING_V2`, etc.) in the `.env` file.
 - **Pydantic Compatibility Fix**: Added `extra = "ignore"` to the `Settings` model in `backend/utils/config.py`. This prevents Pydantic from throwing an "extra inputs not permitted" error when loading environment variables used by LangChain but not explicitly defined in the application's configuration model.
+
+## 7. Repository Management
+- **Git Initialization**: Initialized a new Git repository and created a comprehensive `.gitignore` to prevent database files (`.db`), environment secrets (`.env`), and virtual environments (`.venv`) from being tracked.
+- **Credential Masking**: Sanitized `.env.example` by replacing all actual API keys and secrets with placeholders.
+- **GitHub Push**: Successfully pushed the sanitized codebase to `https://github.com/shanoli/MedChain-AI-Platform.git`.

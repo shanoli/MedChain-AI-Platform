@@ -32,10 +32,10 @@ cd "$(dirname "$0")"
 # Added a small sleep to let the server start
 (sleep 2 && (
     if command -v xdg-open > /dev/null; then
-        xdg-open "http://localhost:9080/ui"
+        xdg-open "http://localhost:9081/ui"
     elif command -v open > /dev/null; then
-        open "http://localhost:9080/ui"
+        open "http://localhost:9081/ui"
     fi
 )) &
 
-python3 -m uvicorn backend.main:app --host 0.0.0.0 --port 9080 --reload
+python3 -m uvicorn backend.main:app --host 0.0.0.0 --port 9071 --reload

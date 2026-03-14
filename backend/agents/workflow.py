@@ -5,8 +5,6 @@ MedChain Multi-Agent System
 - Uses Gemini for all AI reasoning
 """
 import os
-print(f"🔍 LangSmith Tracing: {os.getenv('LANGCHAIN_TRACING_V2', 'false')}")
-print(f"🔍 LangSmith Project: {os.getenv('LANGCHAIN_PROJECT', 'N/A')}")
 
 import asyncio
 import json
